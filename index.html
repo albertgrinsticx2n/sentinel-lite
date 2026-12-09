@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentinel Lite — 60-second Solana token risk checkup</title>
+<meta name="description" content="Pick a Solana long-tail token and get a 60-second risk checkup: Sentinel Score, liquidity/momentum/safety breakdown, a plain-language verdict, and a shareable card. Data by CoinGecko API.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1226'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%2338bdf8'%3E◈%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">◈</span> Sentinel <strong>Lite</strong></div>
+  <div class="topbar-right">
+    <span class="badge" id="snapshotBadge">Live snapshot</span>
+    <a class="btn ghost small" id="fullDeskLink" href="https://albertgrinsticx2n.github.io/longtail-sentinel/" target="_blank" rel="noopener">Full trading desk ↗</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <p class="eyebrow">SOLANA LONG TAIL · RISK CHECKUP</p>
+    <h1>Is that hot token<br>actually safe to buy?</h1>
+    <p class="hero-sub">A token can be +20% and still be a trap — if the pool is thin, <em>your buy is the exit liquidity</em>.
+      Sentinel Lite checks any tracked Solana token in 60 seconds: one score, three numbers that matter, one honest sentence.</p>
+    <div class="hero-points">
+      <span>⚡ 60-second checkup</span>
+      <span>🧮 Transparent score — no black box</span>
+      <span>🃏 Shareable result card</span>
+    </div>
+  </section>
+
+  <!-- Checkup tool -->
+  <section class="panel" id="tool">
+    <h2>Run a checkup</h2>
+    <form id="checkupForm" class="picker">
+      <input id="tokenInput" list="tokenList" type="text" placeholder="Type a token — NVDAx, KMNO, POPCAT, JUP…" autocomplete="off" aria-label="Token symbol or name">
+      <datalist id="tokenList"></datalist>
+      <button class="btn primary" type="submit">Check risk →</button>
+    </form>
+    <p id="pickerError" class="form-msg err" hidden></p>
+    <div class="chips" id="quickChips" aria-label="Quick picks"></div>
+    <p class="muted small">Tracking 20 Solana assets — tokenized stocks (AAPLx, NVDAx…), DeFi, memes, AI. Data by CoinGecko API.</p>
+
+    <!-- Result card -->
+    <article id="checkupCard" class="checkup" hidden>
+      <div class="checkup-head">
+        <div>
+          <h3 id="resultToken">—</h3>
+          <p class="muted" id="resultMeta">—</p>
+          <p class="price" id="resultPrice">—</p>
+          <div id="resultSpark"></div>
+        </div>
+        <div class="score-side">
+          <div id="resultRing"></div>
+          <div id="resultRisk"></div>
+        </div>
+      </div>
+
+      <div id="resultBars" class="bars"></div>
+      <p class="muted small">Sentinel Score = 40% momentum + 35% liquidity + 25% safety (inverse volatility). Same transparent engine as the full LongTail Sentinel desk.</p>
+
+      <blockquote id="resultVerdict" class="verdict">—</blockquote>
+
+      <div class="stats" id="resultStats"></div>
+
+      <div class="explanation">
+        <h4>What this means</h4>
+        <div id="explanationBody"></div>
+        <p class="muted small" id="explanationSource"></p>
+      </div>
+
+      <div class="share">
+        <h4>Share this checkup</h4>
+        <canvas id="shareCanvas" width="1200" height="630" aria-label="Shareable checkup card preview"></canvas>
+        <div class="share-actions">
+          <button class="btn primary" id="downloadCardBtn" type="button">Download PNG card</button>
+          <button class="btn" id="copyTextBtn" type="button">Copy share text</button>
+        </div>
+        <textarea id="shareTextBox" rows="4" readonly aria-label="Share text"></textarea>
+      </div>
+    </article>
+  </section>
+
+  <!-- How it works -->
+  <section class="panel">
+    <h2>How the checkup works</h2>
+    <div class="steps">
+      <div class="step"><span class="step-n">1</span><h3>Pick a token</h3><p>Any of the 20 tracked Solana assets — from tokenized NVIDIA stock to long-tail memes.</p></div>
+      <div class="step"><span class="step-n">2</span><h3>Read the three numbers</h3><p>Momentum, liquidity, safety — weighted into one Sentinel Score. Liquidity is penalized hard: thin pools are where retail gets trapped.</p></div>
+      <div class="step"><span class="step-n">3</span><h3>Get the honest sentence</h3><p>A plain-language verdict plus the “what would change this” line — then share the card or dig deeper on the full desk.</p></div>
+    </div>
+  </section>
+
+  <!-- Email capture -->
+  <section class="panel capture">
+    <h2>Get the launch build first</h2>
+    <p>Sentinel Lite is shipping during Merry Shipmas week. Join the list for the live-data launch, new tokens, and the AI-explanation upgrade.</p>
+    <form id="leadForm" class="picker">
+      <input id="leadEmail" type="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address">
+      <button class="btn primary" type="submit">Join the list</button>
+    </form>
+    <p id="leadMsg" class="form-msg" role="status"></p>
+    <p class="muted small">Prototype note: this form currently saves to your browser only (localStorage). The launch build connects a real form backend — no spam either way.</p>
+  </section>
+
+  <!-- Feedback -->
+  <section class="panel">
+    <h2>Tell us what's missing</h2>
+    <p>Building in public this week — your feedback decides what ships next.</p>
+    <form id="feedbackForm">
+      <textarea id="feedbackText" rows="3" placeholder="e.g. Add BONK checkup history, or explain slippage with my position size…" aria-label="Feedback"></textarea>
+      <div class="share-actions">
+        <button class="btn primary" type="submit">Send feedback</button>
+        <a class="btn ghost" href="mailto:albertx2n@outlook.com?subject=Sentinel%20Lite%20feedback">Email instead</a>
+      </div>
+      <p id="feedbackMsg" class="form-msg ok" role="status"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p><strong>Sentinel Lite</strong> reuses the LongTail Sentinel scoring engine; the checkup card, verdict and explanation layer are new. Built for Merry Shipmas 2026.</p>
+    <p>Data by CoinGecko API · Liquidity is a modeled estimate (CoinGecko's markets endpoint doesn't report DEX pool depth) · Paper-check only — not financial advice.</p>
+    <p><a href="https://albertgrinsticx2n.github.io/longtail-sentinel/" target="_blank" rel="noopener">Open the full LongTail Sentinel desk ↗</a> — screener, agent alerts, 1%-rule position sizing, paper trading.</p>
+  </footer>
+</main>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
