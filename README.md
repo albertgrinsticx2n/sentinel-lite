@@ -8,7 +8,7 @@ shareable PNG card.
 Built for **Merry Shipmas 2026** (NERDCONF's Christmas hackathon, Dec 12–19): ship fast,
 find first users, iterate in public.
 
-- **Live demo:** _(GitHub Pages link lands here after publish)_
+- **Live demo:** [albertgrinsticx2n.github.io/sentinel-lite](https://albertgrinsticx2n.github.io/sentinel-lite/) — pick a token, get the checkup card, download the share PNG.
 - **Full desk:** [LongTail Sentinel](https://albertgrinsticx2n.github.io/longtail-sentinel/) — screener, agent alerts, 1%-rule position sizing, paper trading.
 
 ## Honest lineage
